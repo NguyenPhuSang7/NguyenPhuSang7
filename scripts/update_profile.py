@@ -9,7 +9,7 @@ import json
 import os
 import sys
 import urllib.request
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 from html import escape
 from pathlib import Path
 
@@ -178,12 +178,7 @@ def render(user):
     stars = sum(r["stargazerCount"] for r in user["repositories"]["nodes"])
     total = cal["totalContributions"]
 
-    langs = [(r.get("primaryLanguage") or {}).get("name") for r in repos]
-    top_lang = next((l for l in langs if l), None)
-    working_on = repos[0]["name"] if repos else None
-    bio = "%s developer." % top_lang if top_lang else "Developer."
-    if working_on:
-        bio += " Working on **%s** right now." % working_on
+    working_on = repos[0]["name"] if repos else "something new"
 
     cells = [project_cell(r) for r in repos[:4]]
     rows = []
@@ -200,11 +195,10 @@ def render(user):
 
     values = {
         "LOGIN": login, "NAME": name,
-        "BIO": bio, "FOLLOWERS": user["followers"]["totalCount"],
+        "WORKING_ON": working_on, "FOLLOWERS": user["followers"]["totalCount"],
         "REPOS": user["repositories"]["totalCount"], "STARS": stars,
         "TOTAL_K": k(total), "TOTAL": "{:,}".format(total),
         "CURRENT": current, "BEST": best, "PROJECTS": projects,
-        "UPDATED": date.today().isoformat(),
     }
     readme = (ROOT / "templates" / "README.template.md").read_text(encoding="utf-8")
     for key, val in values.items():

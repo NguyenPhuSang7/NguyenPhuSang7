@@ -18,7 +18,7 @@
 
 ## {{NAME}}
 
-{{BIO}}
+Fullstack developer, experience with AWS services. My stack is .NET/Spring Boot for the backend and TypeScript/React/Angular for the frontend. Working on **{{WORKING_ON}}** right now.
 
 <sub>`{{FOLLOWERS}} followers` · `{{REPOS}} repositories` · `{{STARS}} stars`</sub>
 
@@ -53,5 +53,3 @@
 | Current streak | Best streak | Last 12 months |
 | :---: | :---: | :---: |
 | **{{CURRENT}} days** | **{{BEST}} days** | **{{TOTAL}}** |
-
-<sub>Pixel Studio · updated {{UPDATED}} · inspired by <a href="https://www.gitskins.com">GitSkins</a></sub>
