@@ -18,7 +18,7 @@
 
 ## Nguyen Phu Sang
 
-HTML developer. Working on **special-letter** right now.
+Fullstack developer, experience with AWS services. My stack is .NET/Spring Boot for the backend and TypeScript/React/Angular for the frontend. Working on **special-letter** right now.
 
 <sub>`0 followers` · `3 repositories` · `0 stars`</sub>
 
