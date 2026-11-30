@@ -115,9 +115,9 @@
   <!-- shelves -->
   <rect x="455" y="98" width="104" height="6" fill="#6b4426"/>
   <rect x="455" y="150" width="104" height="6" fill="#6b4426"/>
-  <rect x="462" y="70" width="12" height="28" fill="#4cc15c"/>
-  <rect x="476" y="76" width="12" height="22" fill="#f2c94c"/>
-  <rect x="490" y="66" width="12" height="32" fill="#e04b4b"/>
+  <rect x="462" y="70" width="12" height="28" fill="#e04b4b"/>
+  <rect x="476" y="76" width="12" height="22" fill="#4cc15c"/>
+  <rect x="490" y="66" width="12" height="32" fill="#f2c94c"/>
   <rect x="504" y="74" width="12" height="24" fill="#e8742c"/>
   <rect x="518" y="72" width="12" height="26" fill="#9b6bdc"/>
 
