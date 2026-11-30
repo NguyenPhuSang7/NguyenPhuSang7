@@ -44,6 +44,14 @@
     <animateTransform attributeName="transform" type="rotate" from="0 512 42" to="360 512 42" dur="720s" repeatCount="indefinite"/>
   </rect>
 
+  <!-- lamp light cone -->
+  <polygon points="188,113 218,113 244,156 146,156" fill="#ffe9a0" opacity="0.14">
+    <animate attributeName="opacity" values="0.10;0.18;0.10" dur="4s" repeatCount="indefinite"/>
+  </polygon>
+  <polygon points="196,113 210,113 226,156 178,156" fill="#fff3c4" opacity="0.12">
+    <animate attributeName="opacity" values="0.08;0.16;0.08" dur="4s" repeatCount="indefinite"/>
+  </polygon>
+  <rect x="146" y="154" width="98" height="3" fill="#ffe9a0" opacity="0.25"/>
   <!-- lamp -->
   <rect x="186" y="100" width="34" height="13" fill="#f2c94c"/>
   <rect x="200" y="113" width="4" height="40" fill="#8a8a8a"/>
@@ -75,6 +83,24 @@
   <!-- mug -->
   <rect x="386" y="140" width="16" height="16" fill="#f4f1e6"/>
   <rect x="402" y="144" width="4" height="8" fill="#f4f1e6"/>
+  <!-- steam -->
+  <g fill="#d5dbee">
+    <rect x="390" y="132" width="3" height="3">
+      <animate attributeName="y" values="136;116" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="390;393;390" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.9;0" dur="2.6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="396" y="132" width="3" height="3">
+      <animate attributeName="y" values="136;112" dur="3.2s" begin="0.9s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="396;393;396" dur="3.2s" begin="0.9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.9;0" dur="3.2s" begin="0.9s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="393" y="132" width="3" height="3">
+      <animate attributeName="y" values="136;118" dur="2.9s" begin="1.7s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="393;396;393" dur="2.9s" begin="1.7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.8;0" dur="2.9s" begin="1.7s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
   <!-- plant -->
   <rect x="68" y="168" width="36" height="46" fill="#a05a30"/>
