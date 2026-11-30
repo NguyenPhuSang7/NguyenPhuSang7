@@ -9,6 +9,7 @@ on:
     paths:
       - "templates/**"
       - "scripts/**"
+      - "config.json"
 
 permissions:
   contents: write

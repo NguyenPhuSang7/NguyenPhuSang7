@@ -36,7 +36,7 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
     repositories(ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false,
                  first: 100, orderBy: {field: PUSHED_AT, direction: DESC}) {
       totalCount
-      nodes { name description stargazerCount url
+      nodes { name nameWithOwner description stargazerCount url
               primaryLanguage { name } }
     }
     contributionsCollection(from: $from, to: $to) {
@@ -48,6 +48,33 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
   }
 }
 """
+
+REPO_QUERY = """
+query($owner: String!, $name: String!) {
+  repository(owner: $owner, name: $name) {
+    name nameWithOwner description stargazerCount url
+    primaryLanguage { name }
+  }
+}
+"""
+
+
+def featured_repos():
+    """Repos listed in config.json ("featured": ["owner/name"]), shown first."""
+    cfg = ROOT / "config.json"
+    if not cfg.exists():
+        return []
+    found = []
+    for full in json.loads(cfg.read_text(encoding="utf-8")).get("featured", []):
+        owner, _, name = full.partition("/")
+        res = request(API + "/graphql", {"query": REPO_QUERY,
+                                         "variables": {"owner": owner, "name": name}})
+        node = (res.get("data") or {}).get("repository")
+        if node:
+            found.append(node)
+        else:
+            print("warning: featured repo not found: %s" % full, file=sys.stderr)
+    return found
 
 
 def request(url, payload=None):
@@ -85,6 +112,7 @@ def fetch(login):
     except Exception as exc:  # events are optional
         print("warning: could not read events: %s" % exc, file=sys.stderr)
     user["recent_commits"] = commits[:7]
+    user["featured"] = featured_repos()
     return user
 
 
@@ -159,13 +187,15 @@ def books(repos):
     return "\n  ".join(out)
 
 
-def project_cell(repo):
+def project_cell(repo, login):
     lang = (repo.get("primaryLanguage") or {}).get("name") or "—"
     desc = escape(repo.get("description") or "No description yet.")
+    owned = repo["nameWithOwner"].lower().startswith(login.lower() + "/")
+    label = repo["name"] if owned else repo["nameWithOwner"]
     return (
         '<td width="50%%">\n\n**[%s](%s)**<br/>\n<sub>%s</sub><br/>\n'
         '★ %d &nbsp;·&nbsp; `%s`\n\n</td>' % (
-            repo["name"], repo["url"], desc, repo["stargazerCount"], lang))
+            label, repo["url"], desc, repo["stargazerCount"], lang))
 
 
 def render(user):
@@ -180,7 +210,10 @@ def render(user):
 
     working_on = repos[0]["name"] if repos else "something new"
 
-    cells = [project_cell(r) for r in repos[:4]]
+    featured = user.get("featured", [])
+    taken = {r["nameWithOwner"].lower() for r in featured}
+    shown = featured + [r for r in repos if r["nameWithOwner"].lower() not in taken]
+    cells = [project_cell(r, login) for r in shown[:4]]
     rows = []
     for i in range(0, len(cells), 2):
         pair = cells[i:i + 2]
@@ -209,7 +242,7 @@ def render(user):
     svg = (ROOT / "templates" / "pixel-studio.template.svg").read_text(encoding="utf-8")
     for key, val in {
         "NAME_UPPER": escape(name.upper()), "COMMIT_LINES": text,
-        "SCROLL_DY": str(dy), "BOOKS": books(repos),
+        "SCROLL_DY": str(dy), "BOOKS": books(shown),
     }.items():
         svg = svg.replace("{{%s}}" % key, val)
     (ROOT / "assets").mkdir(exist_ok=True)
