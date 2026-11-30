@@ -71,4 +71,3 @@ Fullstack developer, experience with AWS services. My stack is .NET/Spring Boot 
 | :---: | :---: | :---: |
 | **4 days** | **23 days** | **1,735** |
 
-<sub>Pixel Studio · made with <a href="https://www.gitskins.com">GitSkins</a></sub>
