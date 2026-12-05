@@ -85,4 +85,4 @@ Fullstack developer, experience with AWS services. My stack is .NET/Spring Boot 
 
 | Current streak | Best streak | Last 12 months |
 | :---: | :---: | :---: |
-| **0 days** | **23 days** | **1,720** |
+| **0 days** | **23 days** | **1,712** |
