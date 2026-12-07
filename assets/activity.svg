@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 116" width="714" height="116" shape-rendering="crispEdges">
 <rect width="714" height="116" rx="6" fill="#0d1117"/>
-<rect x="14" y="14" width="10" height="10" fill="#161b22"/>
 <rect x="14" y="27" width="10" height="10" fill="#0e4429"/>
 <rect x="14" y="40" width="10" height="10" fill="#0e4429"/>
 <rect x="14" y="53" width="10" height="10" fill="#006d32"/>
@@ -365,4 +364,5 @@
 <rect x="677" y="79" width="10" height="10" fill="#161b22"/>
 <rect x="677" y="92" width="10" height="10" fill="#161b22"/>
 <rect x="690" y="14" width="10" height="10" fill="#161b22"/>
+<rect x="690" y="27" width="10" height="10" fill="#161b22"/>
 </svg>
