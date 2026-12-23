@@ -33,7 +33,7 @@ Fullstack developer, experience with AWS services. My stack is .NET/Spring Boot 
 
 <table width="100%">
 <tr align="center">
-<td><h2>1.7K</h2><sub>CONTRIBUTIONS</sub></td>
+<td><h2>1.6K</h2><sub>CONTRIBUTIONS</sub></td>
 <td><h2>4</h2><sub>REPOS</sub></td>
 <td><h2>0</h2><sub>STARS</sub></td>
 <td><h2>21D</h2><sub>BEST STREAK</sub></td>
@@ -85,4 +85,4 @@ Fullstack developer, experience with AWS services. My stack is .NET/Spring Boot 
 
 | Current streak | Best streak | Last 12 months |
 | :---: | :---: | :---: |
-| **0 days** | **21 days** | **1,654** |
+| **0 days** | **21 days** | **1,645** |
